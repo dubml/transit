@@ -15,7 +15,7 @@ impl Server {
             async move {
                 let (status, body, content_type) = match (request.method(), request.uri().path()) {
                     (&hyper::Method::GET, "/") => {
-                        (StatusCode::OK, "transit admin\n".to_owned(), "text/plain")
+                        (StatusCode::OK, "dubgateway admin\n".to_owned(), "text/plain")
                     }
                     (&hyper::Method::GET, "/config_dump") => {
                         (StatusCode::OK, config, "application/yaml")

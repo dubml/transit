@@ -229,10 +229,10 @@ name = "codegen"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "dubgateway-gateway",
  "fs-err 2.11.0",
  "schemars",
  "serde_json",
- "transit-gateway",
 ]
 
 [[package]]
@@ -240,6 +240,45 @@ name = "colorchoice"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+
+[[package]]
+name = "dubgateway-app"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "dubgateway-core",
+ "dubgateway-gateway",
+ "fs-err 3.3.1",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "dubgateway-core"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "dubgateway-gateway"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "cel-interpreter",
+ "dubgateway-core",
+ "hyper",
+ "schemars",
+ "serde",
+ "serde-transcode",
+ "serde_json",
+ "serde_json_path_to_error",
+ "serde_yaml",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "dyn-clone"
@@ -1022,45 +1061,6 @@ dependencies = [
  "tracing",
  "tracing-core",
  "tracing-log",
-]
-
-[[package]]
-name = "transit-app"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "fs-err 3.3.1",
- "tokio",
- "tracing",
- "transit-core",
- "transit-gateway",
-]
-
-[[package]]
-name = "transit-core"
-version = "0.1.0"
-dependencies = [
- "bytes",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "transit-gateway"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "cel-interpreter",
- "hyper",
- "schemars",
- "serde",
- "serde-transcode",
- "serde_json",
- "serde_json_path_to_error",
- "serde_yaml",
- "tokio",
- "tracing",
- "transit-core",
 ]
 
 [[package]]

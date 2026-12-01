@@ -1,7 +1,7 @@
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::path::PathBuf;
 use std::time::Duration;
-use transit_core::prelude::*;
+use dubgateway_core::prelude::*;
 
 pub mod app;
 pub mod cel;

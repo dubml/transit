@@ -3,7 +3,7 @@ use crate::{RunArgs, read_config_contents};
 use gateway::{Config, serdes};
 use std::sync::Arc;
 use tracing::info;
-use transit_core::telemetry;
+use dubgateway_core::telemetry;
 pub(crate) fn execute(args: RunArgs) -> anyhow::Result<()> {
     let RunArgs { config } = args;
 
@@ -27,7 +27,7 @@ async fn proxy(cfg: Arc<Config>) -> anyhow::Result<()> {
         .local_config
         .as_ref()
         .map(|_| ready.register_task("state manager"));
-    let app_task = ready.register_task("transit");
+    let app_task = ready.register_task("dubgateway");
     let (drain, drain_watcher) = gateway::management::Drain::new();
     let management_tasks = gateway::app::start_management(
         cfg.admin_addr.clone(),

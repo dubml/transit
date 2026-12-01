@@ -98,18 +98,18 @@ fn default_config_dir() -> anyhow::Result<PathBuf> {
     let home = std::env::var_os("HOME")
         .map(PathBuf::from)
         .ok_or_else(|| anyhow::anyhow!("HOME is not set; pass --config or --file"))?;
-    Ok(home.join(".config").join("transit"))
+    Ok(home.join(".config").join("dubgateway"))
 }
 
 fn running_in_container() -> bool {
-    std::env::var("TRANSIT_ENV").is_ok_and(|value| value == "container")
+    std::env::var("DUBGATEWAY_ENV").is_ok_and(|value| value == "container")
 }
 
 fn existing_writable_dir(path: &Path) -> bool {
     if !path.is_dir() {
         return false;
     }
-    let probe = path.join(format!(".transit-write-test-{}", std::process::id()));
+    let probe = path.join(format!(".dubgateway-write-test-{}", std::process::id()));
     match std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -130,7 +130,7 @@ fn ensure_default_config_file(path: &Path) -> anyhow::Result<()> {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    std::fs::write(path, "# Transit configuration\nstorage:\n  mode: file\n")?;
+    std::fs::write(path, "# Dubgateway configuration\nstorage:\n  mode: file\n")?;
     Ok(())
 }
 

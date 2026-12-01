@@ -1,6 +1,6 @@
 use anyhow::Result;
 use std::io::Write;
-use transit::cel::ExecutorSerde;
+use dubgateway::cel::ExecutorSerde;
 
 pub fn generate_schema() -> Result<()> {
     let codegen_path = std::env::var("CARGO_MANIFEST_DIR")?;
@@ -8,7 +8,7 @@ pub fn generate_schema() -> Result<()> {
     fs_err::create_dir_all(&schema_dir)?;
 
     // 1. Export schema/config.json
-    let config_schema = schemars::schema_for!(transit::Config);
+    let config_schema = schemars::schema_for!(dubgateway::Config);
     let schema_json = serde_json::to_string_pretty(&config_schema)?;
     let rule_path = format!("{schema_dir}/config.json");
     let mut file = fs_err::File::create(rule_path)?;

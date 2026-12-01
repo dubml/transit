@@ -1,5 +1,5 @@
 use std::env;
-use transit::cel::Expression;
+use dubgateway::cel::Expression;
 
 pub fn evaluate_command() -> anyhow::Result<()> {
     let mut args: Vec<String> = env::args().collect();
@@ -31,7 +31,7 @@ pub fn evaluate_command() -> anyhow::Result<()> {
                 "method": "GET",
                 "path": "/v1/chat/completions",
                 "headers": {
-                    "user-agent": "transit/0.1"
+                    "user-agent": "dubgateway/0.1"
                 }
             }
         })

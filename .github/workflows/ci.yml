@@ -48,12 +48,12 @@ jobs:
       # numbers locally via the same env vars when profiling.
       - name: Throughput and latency regression gate
         env:
-          TRANSIT_PERF_REQUESTS: "200"
-          TRANSIT_PERF_MIN_RPS: "50"
-          TRANSIT_SLA_REQUESTS: "100"
-          TRANSIT_SLA_P95_MS: "750"
+          DUBGATEWAY_PERF_REQUESTS: "200"
+          DUBGATEWAY_PERF_MIN_RPS: "50"
+          DUBGATEWAY_SLA_REQUESTS: "100"
+          DUBGATEWAY_SLA_P95_MS: "750"
         run: |
-          cargo test --release -p transit-proxy \
+          cargo test --release -p dubgateway-proxy \
             --test performance --test sla -- --ignored
 
   build:
@@ -64,7 +64,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build release binary
-        run: cargo build --release --bin transit
+        run: cargo build --release --bin dubgateway
 
   msrv:
     name: MSRV (1.88)
